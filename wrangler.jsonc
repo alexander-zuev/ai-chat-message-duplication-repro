@@ -1,0 +1,20 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "chat-agent",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-02-19",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": { "enabled": true },
+	"ai": { "binding": "AI" },
+	"vars": {
+		"AI_GATEWAY_NAME": "spawnbase-dev"
+	},
+	"durable_objects": {
+		"bindings": [
+			{ "name": "ChatAgent", "class_name": "ChatAgent" }
+		]
+	},
+	"migrations": [
+		{ "tag": "v1", "new_sqlite_classes": ["ChatAgent"] }
+	]
+}
